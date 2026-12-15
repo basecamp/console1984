@@ -9,31 +9,17 @@ module Console1984::Ext::Core::String
 
   def constantize
     if Console1984.command_executor.from_irb?(caller)
-      begin
-        Console1984.command_executor.validate_command("class #{self}; end")
-        super
-      rescue Console1984::Errors::ForbiddenCommandAttempted
-        raise
-      rescue StandardError
-        super
-      end
-    else
-      super
+      Console1984::Ext::Core::DynamicConstants.validate(self)
     end
+
+    super
   end
 
   def safe_constantize
     if Console1984.command_executor.from_irb?(caller)
-      begin
-        Console1984.command_executor.validate_command("class #{self}; end")
-        super
-      rescue Console1984::Errors::ForbiddenCommandAttempted
-        raise
-      rescue StandardError
-        super
-      end
-    else
-      super
+      Console1984::Ext::Core::DynamicConstants.validate(self)
     end
+
+    super
   end
 end

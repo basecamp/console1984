@@ -3,3 +3,5 @@
 Object.const_get(:Person).first
 ActiveSupport.const_get(:Inflector)
 "Person".safe_constantize
+JSON.const_get(:Parser)
+Psych.const_get(:Parser)
