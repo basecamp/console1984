@@ -5,3 +5,6 @@ ActiveSupport.const_get(:Inflector)
 "Person".safe_constantize
 JSON.const_get(:Parser)
 Psych.const_get(:Parser)
+"\xff".b.safe_constantize
+JSON.const_get(:Parser, false)
+JSON.const_get("Parser")
