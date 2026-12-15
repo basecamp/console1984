@@ -17,6 +17,13 @@ class ConstGetTest < ActiveSupport::TestCase
     assert_same_error_as_ruby 'Object.const_get("RUBY_VERSION::A::B")'
   end
 
+  test "names in encodings that aren't ASCII compatible raise as in Ruby" do
+    assert_same_error_as_ruby 'Object.const_get("String".encode("UTF-16LE"))'
+    assert_same_error_as_ruby 'Math.const_get("PI".encode("UTF-16LE"))'
+    # Ruby can't render this NameError's message, so compare the error class alone
+    assert_same_error_as_ruby 'Object.const_get("String".encode("UTF-16LE").to_sym)', compare_message: false
+  end
+
   test "const_missing runs once per missing constant" do
     namespace = Module.new do
       class << self
@@ -38,10 +45,11 @@ class ConstGetTest < ActiveSupport::TestCase
   end
 
   private
-    def assert_same_error_as_ruby(command)
+    def assert_same_error_as_ruby(command, compare_message: true)
       expected = assert_raises(StandardError) { eval(command) }
       actual = assert_raises(StandardError) { @console.execute command }
 
-      assert_equal [ expected.class, expected.message ], [ actual.class, actual.message ]
+      assert_equal expected.class, actual.class
+      assert_equal expected.message, actual.message if compare_message
     end
 end

@@ -34,7 +34,7 @@ module Console1984::Ext::Core::DynamicConstants
   # path (+IRB+) the way Ruby does, and the last segment is also validated under the parent's
   # own name.
   def validate_lookup(namespace, name)
-    if ::String === name && name.valid_encoding?
+    if ::String === name && name.valid_encoding? && name.encoding.ascii_compatible?
       validate qualified_name(namespace, name)
 
       parent, _, last = name.rpartition("::")
