@@ -61,9 +61,10 @@ module Console1984::Ext::Core::DynamicConstants
   private
     def resolve
       yield
-    rescue NameError => error
-      # A missing constant: loading the full name will raise the same error.
-      raise unless error.instance_of?(::NameError)
+    rescue NameError, TypeError => error
+      # A missing constant, or a path through something that isn't a module: loading the full
+      # name will raise Ruby's own error.
+      raise if error.is_a?(::NoMethodError)
     end
 
     def constant_name(constant)

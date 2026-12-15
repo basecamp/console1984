@@ -25,10 +25,17 @@ module Console1984::Ext::Core::Module
   def const_get(*arguments)
     if arguments.any? && Console1984.command_executor.executing_user_command? && Console1984.command_executor.from_irb?(caller(1, 1))
       name, *rest = arguments
-      name = Console1984::Ext::Core::DynamicConstants.plain_name(name)
+      plain_name = Console1984::Ext::Core::DynamicConstants.plain_name(name)
 
-      Console1984::Ext::Core::DynamicConstants.validate_lookup(self, name) { |head| super(head, *rest) }
-      super(name, *rest).tap { |constant| Console1984::Ext::Core::DynamicConstants.validate_loaded(constant) }
+      Console1984::Ext::Core::DynamicConstants.validate_lookup(self, plain_name) do |parent|
+        # Only resolve a parent that exists, so a user's +const_missing+ doesn't run twice.
+        super(parent, *rest) if ::Module.instance_method(:const_defined?).bind_call(self, parent, *rest)
+      end
+
+      # Pass on a converted name, so Ruby loads the name we validated, but keep symbols, which
+      # Ruby treats differently (it doesn't resolve paths in them).
+      loaded_name = ::Symbol === name ? name : plain_name
+      super(loaded_name, *rest).tap { |constant| Console1984::Ext::Core::DynamicConstants.validate_loaded(constant) }
     else
       super
     end
