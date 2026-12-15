@@ -1,0 +1,5 @@
+[1, 2].map { |x| x + 1 }
+[1, 2].map { _1 + 1 }
+Object.const_get(:Person).first
+ActiveSupport.const_get(:Inflector)
+"Person".safe_constantize
