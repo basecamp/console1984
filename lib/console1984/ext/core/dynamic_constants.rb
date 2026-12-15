@@ -14,6 +14,19 @@ module Console1984::Ext::Core::DynamicConstants
 
   extend self
 
+  # Returns +name+ as a plain +String+ when it is a +Symbol+ or converts to a +String+, so that the
+  # name we validate is the name Ruby loads. Ruby converts names with +to_str+; a user object could
+  # return a different name from +to_s+. Returns +name+ untouched otherwise, for Ruby to reject.
+  def plain_name(name)
+    if ::Symbol === name
+      name.name
+    elsif (string = ::String.try_convert(name))
+      ::String.new(string)
+    else
+      name
+    end
+  end
+
   # Validates the constant +name+ looked up in +namespace+ before loading it.
   def validate_lookup(namespace, name)
     validate qualified_name(namespace, name)
@@ -27,7 +40,7 @@ module Console1984::Ext::Core::DynamicConstants
 
   # Raises Console1984::Errors::ForbiddenCommandAttempted if +name+ is forbidden.
   def validate(name)
-    Console1984.command_executor.validate_command("class #{name}; end") if name.present?
+    Console1984.command_executor.validate_command("class #{name}; end") if ::String === name
   rescue Console1984::Errors::SuspiciousCommandAttempted
     # Suspicious terms in a constant name don't prevent loading it.
   end

@@ -24,8 +24,11 @@ module Console1984::Ext::Core::Module
   # See Console1984::Ext::Core::DynamicConstants.
   def const_get(*arguments)
     if Console1984.command_executor.executing_user_command? && Console1984.command_executor.from_irb?(caller(1, 1))
-      Console1984::Ext::Core::DynamicConstants.validate_lookup(self, arguments.first)
-      super.tap { |constant| Console1984::Ext::Core::DynamicConstants.validate_loaded(constant) }
+      name, *rest = arguments
+      name = Console1984::Ext::Core::DynamicConstants.plain_name(name)
+
+      Console1984::Ext::Core::DynamicConstants.validate_lookup(self, name)
+      super(name, *rest).tap { |constant| Console1984::Ext::Core::DynamicConstants.validate_loaded(constant) }
     else
       super
     end
