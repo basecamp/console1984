@@ -37,6 +37,11 @@ class Console1984::CommandValidator::CommandParser < ::Parser::AST::Processor
 
   alias_method :on_module, :on_class
 
+  # Blocks using the implicit +it+ parameter (Ruby 3.4+). Prism's parser translation emits
+  # +itblock+ nodes, which have the same shape as +numblock+ nodes, but
+  # +Parser::AST::Processor+ doesn't handle them yet.
+  alias_method :on_itblock, :on_numblock
+
   def on_const(node)
     super
     name, const_name = *node
@@ -58,6 +63,16 @@ class Console1984::CommandValidator::CommandParser < ::Parser::AST::Processor
     super
     _, _, value_node = *node
     @constant_assignments.push(*extract_constants(value_node))
+  end
+
+  # Node types without a handler would otherwise be skipped with all their children, hiding
+  # any constant inside them. Visit their children so new syntax can't hide constants.
+  def handler_missing(node)
+    node.children.each do |child|
+      process(child) if child.is_a?(::AST::Node)
+    end
+
+    nil
   end
 
   private
