@@ -8,3 +8,4 @@ Psych.const_get(:Parser)
 "\xff".b.safe_constantize
 JSON.const_get(:Parser, false)
 JSON.const_get("Parser")
+JSON.const_get("::Person").first

@@ -29,17 +29,17 @@ module Console1984::Ext::Core::DynamicConstants
 
   # Validates the constant +name+ looked up in +namespace+ before loading it.
   #
-  # Ruby finds the first segment of a path like +IRB::VERSION+ through the namespace's ancestors
-  # and, for modules, +Object+, so the path may not live under +namespace+ at all. The block
-  # resolves that first segment the way Ruby does, and the path is also validated under the
-  # resolved module's name.
+  # Ruby finds each segment of a path like +IRB::VERSION+ through ancestors and, for modules,
+  # +Object+, so the path may not live under +namespace+ at all. The block resolves the parent
+  # path (+IRB+) the way Ruby does, and the last segment is also validated under the parent's
+  # own name.
   def validate_lookup(namespace, name)
     if ::String === name && name.valid_encoding?
       validate qualified_name(namespace, name)
 
-      head, rest = name.delete_prefix("::").split("::", 2)
-      if rest && (owner = constant_name(resolve { yield(head) }))
-        validate "#{owner}::#{rest}"
+      parent, _, last = name.rpartition("::")
+      if !parent.empty? && (owner = constant_name(resolve { yield(parent) }))
+        validate "#{owner}::#{last}"
       end
     end
   end
