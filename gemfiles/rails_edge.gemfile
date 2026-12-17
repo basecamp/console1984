@@ -3,7 +3,7 @@
 source "https://rubygems.org"
 
 gem "minitest", "< 6"
-gem "activeresource", git: "https://github.com/basecamp/activeresource.git"
+gem "activeresource"
 gem "appraisal"
 gem "rails", branch: "main", git: "https://github.com/rails/rails.git"
 

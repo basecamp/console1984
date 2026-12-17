@@ -1,12 +1,3 @@
-GIT
-  remote: https://github.com/basecamp/activeresource.git
-  revision: 1725ab59b9a6f4aa0fac7a53310046b42960ebf5
-  specs:
-    activeresource (5.1.1)
-      activemodel (>= 5.0)
-      activemodel-serializers-xml (~> 1.0)
-      activesupport (>= 5.0)
-
 PATH
   remote: .
   specs:
@@ -78,6 +69,10 @@ GEM
       activemodel (= 8.1.2)
       activesupport (= 8.1.2)
       timeout (>= 0.4.0)
+    activeresource (6.2.0)
+      activemodel (>= 7.0)
+      activemodel-serializers-xml (~> 1.0)
+      activesupport (>= 7.0)
     activestorage (8.1.2)
       actionpack (= 8.1.2)
       activejob (= 8.1.2)
@@ -307,7 +302,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  activeresource!
+  activeresource
   appraisal
   benchmark-ips
   console1984!
@@ -336,7 +331,7 @@ CHECKSUMS
   activemodel (8.1.2) sha256=e21358c11ce68aed3f9838b7e464977bc007b4446c6e4059781e1d5c03bcf33e
   activemodel-serializers-xml (1.0.3) sha256=fa1b16305e7254cc58a59c68833e3c0a593a59c8ab95d3be5aaea7cd9416c397
   activerecord (8.1.2) sha256=acfbe0cadfcc50fa208011fe6f4eb01cae682ebae0ef57145ba45380c74bcc44
-  activeresource (5.1.1)
+  activeresource (6.2.0) sha256=818ca60d3cd1ff7bbb7277f41250ad4d61a7cdbe30fbf52b2145e1b66ed13900
   activestorage (8.1.2) sha256=8a63a48c3999caeee26a59441f813f94681fc35cc41aba7ce1f836add04fba76
   activesupport (8.1.2) sha256=88842578ccd0d40f658289b0e8c842acfe9af751afee2e0744a7873f50b6fdae
   appraisal (2.5.0) sha256=36989221be127913b0dba8d114da2001e6b2dceea7bd4951200eaba764eed3ce
