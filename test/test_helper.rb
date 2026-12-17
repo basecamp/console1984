@@ -9,6 +9,7 @@ require "rails/test_help"
 require "mocha/minitest"
 require "minitest/mock"
 require "activeresource"
+ActiveResource::HttpMock.enable_net_connection!
 require "ostruct"
 
 require_relative "support/io_stream_test_helper"
