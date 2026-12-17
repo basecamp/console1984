@@ -55,6 +55,16 @@ class IncinerationTest < ActiveSupport::TestCase
     Console1984.config.incinerate_after = original
   end
 
+  test "discarding the job when its session is already gone" do
+    session = console1984_sessions(:arithmetic)
+    Console1984::IncinerationJob.perform_later(session)
+    session.destroy
+
+    assert_performed_jobs 1, only: Console1984::IncinerationJob do
+      perform_enqueued_jobs only: Console1984::IncinerationJob
+    end
+  end
+
   test "trying to incinerate a session ahead of time will raise" do
     freeze_time
     session = console1984_sessions(:arithmetic)
