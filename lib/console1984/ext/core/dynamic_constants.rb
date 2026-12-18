@@ -19,7 +19,7 @@ module Console1984::Ext::Core::DynamicConstants
   # return a different name from +to_s+. Returns +name+ untouched otherwise, for Ruby to reject.
   def plain_name(name)
     if ::Symbol === name
-      name.name
+      name.to_s
     elsif (string = ::String.try_convert(name))
       ::String.new(string)
     else
