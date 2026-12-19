@@ -54,6 +54,19 @@ class TamperingProtectionTest < ActiveSupport::TestCase
     end
   end
 
+  test "encrypted data can't be decrypted in protected mode by referencing encryption classes in blocks or dynamically" do
+    person = people(:julia)
+
+    [
+      "Person.find(#{person.id}).then { ActiveRecord::Encryption::Encryptor.new.decrypt(it.ciphertext_for(:name)) }",
+      "Person.find(#{person.id}).then { ActiveRecord::Encryption::Encryptor.new.decrypt(_1.ciphertext_for(:name)) }",
+      "ActiveRecord.const_get(:Encryption)::Encryptor.new.decrypt(Person.find(#{person.id}).ciphertext_for(:name))"
+    ].each do |command|
+      assert_nil @console.execute(command), command
+      assert_kind_of Console1984::Errors::ForbiddenCommandAttempted, Console1984.command_executor.last_suspicious_command_error, command
+    end
+  end
+
   test "reopening a forbidden class will exit from IRB" do
     @console.execute <<~RB
       def my_constant

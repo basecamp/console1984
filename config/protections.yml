@@ -7,6 +7,7 @@ validations:
     - Mysql2
     - IRB
     - Parser
+    - Prism
   forbidden_constant_reference:
     always:
       - Console1984

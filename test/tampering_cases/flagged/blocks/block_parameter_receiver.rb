@@ -1,0 +1,1 @@
+IRB.then { |x| x }

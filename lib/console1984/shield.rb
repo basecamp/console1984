@@ -39,7 +39,6 @@ class Console1984::Shield
     end
 
     def extend_core_ruby
-      Object.prepend Console1984::Ext::Core::Object
       Module.prepend Console1984::Ext::Core::Module
       String.prepend Console1984::Ext::Core::String
     end

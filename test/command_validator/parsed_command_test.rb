@@ -82,6 +82,22 @@ class ParsedCommandTest < ActiveSupport::TestCase
     end
   end
 
+  test "parse constants in blocks with block, numbered and it parameters" do
+    assert_constants ["Foo", "Bar"], "Foo.each { |x| Bar }"
+    assert_constants ["Foo", "Bar"], "Foo.each { _1; Bar }"
+    assert_constants ["Foo", "Bar"], "Foo.each { it; Bar }"
+  end
+
+  test "parse constants in nodes without a dedicated handler" do
+    const = Parser::AST::Node.new(:const, [ nil, :Foo ])
+    ast = Parser::AST::Node.new(:some_future_node, [ :whatever, Parser::AST::Node.new(:begin, [ const ]) ])
+
+    parser = Console1984::CommandValidator::CommandParser.new
+    parser.process(ast)
+
+    assert_equal ["Foo"], parser.constants
+  end
+
   test "syntax errors are handled gracefully" do
     parsed_command = Console1984::CommandValidator::ParsedCommand.new <<~RB
       def 12'39u````
