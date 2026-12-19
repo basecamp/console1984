@@ -68,6 +68,22 @@ $ CONSOLE_REASON=https://app.basecamp.com/1/buckets/2/card_tables/cards/3 rails 
 
 The session is recorded with the reason `rails query: https://app.basecamp.com/…`. The value is flattened to one line of plain text and capped at 255 characters.
 
+### Auditing Rails runner
+
+To record `bin/rails runner` invocations in protected environments, enable:
+
+```ruby
+config.console1984.audit_runner = true
+```
+
+```
+$ CONSOLE_REASON="Check the queue" bin/rails runner 'puts Job.count'
+```
+
+This records a session with the reason `rails runner: Check the queue` before the code runs. It uses the same username and agent detection as `rails query`. Runner does not prompt or install interactive console protections.
+
+The audit stores the inline code or script path and any arguments. For standard input it records `-` and any arguments without reading the stream. It never captures output. Keep secrets out of code, arguments and reasons. If recording fails, the command does not run.
+
 ### Auditing sessions
 
 Check out [`audits1984`](https://github.com/basecamp/audits1984), a companion auditing tool prepared to work with `console1984` database session trails.
