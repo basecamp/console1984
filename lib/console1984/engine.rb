@@ -25,6 +25,12 @@ module Console1984
       end
     end
 
+    runner do
+      if Console1984.audit_runner && Console1984.running_protected_environment?
+        Console1984::RunnerAuditor.new.audit(ARGV)
+      end
+    end
+
     initializer "console1984.query_auditor" do
       Console1984::QueryAuditor.install
     end

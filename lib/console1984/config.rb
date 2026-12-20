@@ -8,7 +8,7 @@ class Console1984::Config
 
   PROPERTIES = %i[
     session_logger username_resolver ask_for_username_if_empty shield command_executor
-    protected_environments protected_urls
+    protected_environments protected_urls audit_runner
     production_data_warning enter_unprotected_encryption_mode_warning enter_protected_mode_warning
     incinerate incinerate_after incineration_queue
     protections_config
@@ -47,6 +47,7 @@ class Console1984::Config
 
       self.protected_environments = []
       self.protected_urls = []
+      self.audit_runner = false
 
       self.production_data_warning = DEFAULT_PRODUCTION_DATA_WARNING
       self.enter_unprotected_encryption_mode_warning = DEFAULT_ENTER_UNPROTECTED_ENCRYPTION_MODE_WARNING
