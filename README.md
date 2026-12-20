@@ -80,7 +80,7 @@ config.console1984.audit_runner = true
 $ CONSOLE_REASON="Check the queue" bin/rails runner 'puts Job.count'
 ```
 
-This records a session with the reason `rails runner: Check the queue` before the code runs. It uses the same username and agent detection as `rails query`. Runner does not prompt or install interactive console protections.
+This records a session with the reason `rails runner: Check the queue` before the code runs. It uses the same username and agent detection as `rails query`. Runner does not prompt or install interactive console protections. The audit trail is a deterrent. Runner code with write access to the audit tables can change or delete its own record.
 
 The audit stores the inline code or script path and any arguments. For standard input it records `-` and any arguments without reading the stream. It never captures output. Keep secrets out of code, arguments and reasons. If recording fails, the command does not run.
 
