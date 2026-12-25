@@ -1,5 +1,5 @@
 # Prevents adding new methods to classes, changing class-state or
-# accessing/overridden instance variables via reflection. This is meant to
+# accessing/overriding instance variables via reflection. This is meant to
 # prevent manipulating certain Console1984 classes during a console session.
 #
 # Notice this won't prevent every state-modification command. You should

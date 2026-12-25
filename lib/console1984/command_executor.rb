@@ -47,7 +47,7 @@ class Console1984::CommandExecutor
   # Executes the passed block as a user.
   #
   # While the block is being executed, #executing_user_command? will return true.
-  # This method helps implementing certain protection mechanisms that should only act with
+  # This method helps implement certain protection mechanisms that should only act with
   # user commands.
   def run_as_user(&block)
     run_command true, &block
