@@ -1,6 +1,6 @@
 # Validates console commands.
 #
-# This performs an static analysis of console commands. The analysis is meant to happen
+# This performs a static analysis of console commands. The analysis is meant to happen
 # *before* commands are executed, so that they can prevent the execution if needed.
 #
 # The validation itself happens as a chain of validation objects. The system will invoke

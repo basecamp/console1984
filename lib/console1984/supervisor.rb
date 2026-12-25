@@ -44,7 +44,7 @@ class Console1984::Supervisor
       require 'rainbow'
       require_relative "./command_validator/.command_parser"
 
-      # This solves a weird class loading error where ActiveRecord dosn't resolve +Relation+ properly.
+      # This solves a weird class loading error where ActiveRecord doesn't resolve +Relation+ properly.
       # See https://github.com/basecamp/console1984/issues/29
       #
       # TODO: This is a temporary fix. Need to figure out why/when this happens.

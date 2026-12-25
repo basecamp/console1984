@@ -16,7 +16,7 @@ class Console1984::Shield
   delegate :username_resolver, :session_logger, :command_executor, to: Console1984
 
   # Installs the shield by extending several systems and freezing classes and modules
-  # that aren't mean to be modified once the console is running.
+  # that aren't meant to be modified once the console is running.
   def install
     extend_protected_systems
     prevent_invoking_protected_methods

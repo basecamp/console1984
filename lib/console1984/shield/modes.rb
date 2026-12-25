@@ -11,7 +11,7 @@ module Console1984::Shield::Modes
   PROTECTED_MODE = Protected.new
   UNPROTECTED_MODE = Unprotected.new
 
-  # Switch to protected mode
+  # Switch to unprotected mode
   #
   # Pass +silent: true+ to hide an informative message when switching to this mode.
   def enable_unprotected_mode(silent: false)
@@ -26,7 +26,7 @@ module Console1984::Shield::Modes
     nil
   end
 
-  # Switch to unprotected mode
+  # Switch to protected mode
   #
   # Pass +silent: true+ to hide an informative message when switching to this mode.
   def enable_protected_mode(silent: false)

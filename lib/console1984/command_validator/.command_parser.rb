@@ -13,7 +13,7 @@ class Console1984::CommandValidator::CommandParser < ::Parser::AST::Processor
   end
 
   # We define accessors to define lists without duplicates. We are not using a +SortedSet+ because we want
-  # to mutate strings in the list while the processing is happening. And we don't use metapgroamming to define the
+  # to mutate strings in the list while the processing is happening. And we don't use metaprogramming to define the
   # accessors to prevent having problems with freezable and its instance_variable* protection.
 
   def constants
